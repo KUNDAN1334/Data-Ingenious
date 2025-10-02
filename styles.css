@@ -1,0 +1,302 @@
+:root {
+    --primary-black: #181818;
+    --primary-gold: #ffce53;
+    --secondary-gold: #e0aa3e;
+    --light-bg: #fff8e1;
+    --text-main: #222;
+    --border-radius: 16px;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--light-bg);
+    color: var(--text-main);
+    line-height: 1.6;
+  }
+  
+  /* Navbar */
+  .navbar {
+    background: var(--primary-black);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+  .logo {
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+  .logo-tag {
+    font-weight: normal;
+    color: var(--primary-gold);
+    font-size: 1.1rem;
+  }
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+  .nav-links li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links li a:hover {
+    color: var(--primary-gold);
+  }
+  
+  .hero {
+    background: linear-gradient(120deg, var(--primary-black) 60%, var(--primary-gold) 100%);
+    color: #fff;
+    padding: 3rem 0 2rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    left: 50%;
+    top: 0; 
+    width: 120vw;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.08;
+    transform: translateX(-50%);
+  }
+  .mascot {
+    margin: 0 auto 1.2rem auto;
+    background: url('https://svgshare.com/i/146c.svg') no-repeat center/180px 220px;
+    width: 180px;
+    height: 220px;
+    animation: jump 2.2s infinite cubic-bezier(0.5, 1.7, 0.3, 0.7);
+    z-index: 1;
+  }
+  @keyframes jump {
+    0% { transform: translateY(0);}
+    50% { transform: translateY(-20px);}
+    100% { transform: translateY(0);}
+  }
+  .hero-content h1 {
+    font-size: 2.7rem;
+    font-weight: bold;
+    letter-spacing: .2rem;
+    margin-bottom: 1rem;
+    z-index: 2;
+    position: relative;
+  }
+  .search-bar {
+    background: #2d2d2d;
+    border-radius: 32px;
+    box-shadow: 0 4px 36px #ffce5311;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.6rem;
+    margin-top: 1rem;
+    z-index: 2;
+    position: relative;
+  }
+  .ai-chip {
+    background: var(--primary-gold);
+    color: #000;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 0.35em 0.7em;
+    margin-right: 0.8em;
+  }
+  .search-bar input[type="text"] {
+    border: none;
+    outline: none;
+    background: none;
+    color: #fff;
+    font-size: 1.15rem;
+    padding: .5em;
+    width: 260px;
+  }
+  .search-bar button {
+    background: linear-gradient(90deg, var(--primary-gold), var(--secondary-gold));
+    color: #181818;
+    border: none;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.45em 1.2em;
+    margin-left: .9em;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .search-bar button:hover {
+    background: var(--secondary-gold);
+    color: #333;
+  }
+  
+  main {
+    padding: 1.8rem 0;
+  }
+  
+  /* Services Grid */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    max-width: 1150px;
+    margin: 0 auto 3rem auto;
+    padding: 1.5rem 1.5rem 0 1.5rem;
+    z-index: 2;
+  }
+  
+  .service-card {
+    background: #fff;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 16px #1111  ;
+    padding: 2rem 1.3rem;
+    text-align: center;
+    transform: scale(1);
+    transition: box-shadow 0.15s, transform 0.18s;
+    position: relative;
+    cursor: pointer;
+    opacity: 0;
+    animation: bounceIn .85s ease forwards;
+  }
+  .service-card:hover {
+    box-shadow: 0 8px 40px #ffce5325;
+    transform: translateY(-7px) scale(1.05);
+  }
+  
+  @keyframes bounceIn {
+    from {
+      opacity: 0;
+      transform: scale(.8) translateY(32px);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(1.03) translateY(-7px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  
+  .icon-bg {
+    background: linear-gradient(135deg, var(--primary-gold) 80%, #fff8e1 100%);
+    color: #181818;
+    border-radius: 50%;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem auto;
+    font-size: 2rem;
+    box-shadow: 0 2px 12px #ffce5333;
+  }
+  
+  .service-card h3 {
+    margin: .5rem 0 .4rem 0;
+    font-size: 1.12rem;
+    font-weight: bold;
+  }
+  .service-card p {
+    font-size: 0.98rem;
+    color: #555;
+  }
+  /* About/Technically Ingenious Section */
+  .about-section {
+    text-align: center;
+    background: #fffbe7;
+    margin: 0 0 2rem 0;
+    padding: 2.1rem 1rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 20px #ffce5322;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .about-section h2 {
+    font-size: 2rem;
+    margin-bottom: .9rem;
+    color: var(--primary-gold);
+    letter-spacing: 1.2px;
+  }
+  
+  footer {
+    background: var(--primary-black);
+    color: #fff;
+    padding: 2rem 1.5rem;
+  }
+  .footer-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 3rem;
+    max-width: 1050px;
+    margin: 0 auto;
+  }
+  .footer-logo {
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+  .iso-icons img {
+    margin-top: 8px;
+    filter: brightness(1.6);
+  }
+  
+  /* Responsive Styles */
+  @media(max-width: 900px) {
+    .footer-content {
+      flex-direction: column;
+      gap: 2.3rem;
+      text-align: center;
+    }
+    .navbar {
+      flex-direction: column;
+      gap: 10px;
+      padding: 1.2rem 1rem;
+    }
+    .nav-links {
+      gap: 1.1rem;
+    }
+  }
+  
+  @media(max-width: 620px) {
+    .hero-content h1 {
+      font-size: 2.0rem;
+    }
+    .services-grid {
+      padding: .9rem;
+      gap: 1rem;
+    }
+    .service-card {
+      padding: 1.2rem .7rem;
+    }
+    .about-section {
+      padding: 1.1rem .6rem;
+    }
+  }
+  
+  @media (max-width: 430px) {
+    .logo {
+      font-size: 1.1rem;
+    }
+    .hero-content h1 {
+      font-size: 1.25rem;
+    }
+    .search-bar input[type="text"] {
+      width: 110px;
+    }
+  }
+  
