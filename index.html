@@ -12,39 +12,6 @@
     const dotsContainer = document.querySelector('.slider-dots');
     let currentSlide = 0, timer = null;
     
-    // Dot navigation
-    function createDots() {
-      dotsContainer.innerHTML = '';
-      slides.forEach((_, idx) => {
-        const dot = document.createElement('div');
-        dot.className = idx === 0 ? 'slider-dot active' : 'slider-dot';
-        dot.onclick = () => goToSlide(idx);
-        dotsContainer.appendChild(dot);
-      });
-    }
-    createDots();
-    
-    // Slide change
-    function goToSlide(n) {
-      slides[currentSlide].classList.remove('active');
-      dotsContainer.children[currentSlide].classList.remove('active');
-      currentSlide = n;
-      slides[currentSlide].classList.add('active');
-      dotsContainer.children[currentSlide].classList.add('active');
-      restartTimer();
-    }
-    function nextSlide() { goToSlide((currentSlide+1)%slides.length);}
-    function prevSlide() { goToSlide((currentSlide-1+slides.length)%slides.length);}
-    document.querySelector('.slider-btn-right').onclick = nextSlide;
-    document.querySelector('.slider-btn-left').onclick = prevSlide;
-    
-    // Auto cycling
-    function restartTimer() {
-      clearTimeout(timer);
-      timer = setTimeout(nextSlide, 4000);
-    }
-    restartTimer();
-    </script>
     
 <body>
     <header>
